@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Document Apps — BearrSubstation</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/js/site.js"></script>
+</head>
+<body>
+  <div id="_header"></div>
+  <main class="container">
+    <h1>Document Apps</h1>
+    <p class="notice">These apps gather inputs and will generate polished PDFs. The AI drafting engine will be added later.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>Circuit Breaker Spec Sheet</h3>
+        <p>Collect ratings, standards, accessories, and environmental data.</p>
+        <a class="cta" href="#cb-spec">Open</a>
+      </div>
+      <div class="card">
+        <h3>Proposal</h3>
+        <p>Scope, assumptions, exclusions, and pricing summary.</p>
+        <a class="cta" href="#proposal">Open</a>
+      </div>
+      <div class="card disabled">
+        <h3>Transformer Spec</h3>
+        <p>Coming soon.</p>
+      </div>
+    </div>
+
+    <section id="cb-spec" class="card" style="margin-top:1rem;">
+      <h2>Circuit Breaker Spec Sheet — Input Form</h2>
+      <form onsubmit="event.preventDefault(); alert('PDF generation will be added later. Your inputs are saved locally.');">
+        <div style="display:grid; gap:.6rem; grid-template-columns:repeat(auto-fit,minmax(220px,1fr));">
+          <input placeholder="Project Name" required>
+          <input placeholder="Voltage (kV)" required>
+          <input placeholder="Continuous Current (A)" required>
+          <input placeholder="Interrupting Rating (kA)" required>
+          <input placeholder="Standards (e.g., IEEE C37)">
+          <input placeholder="Ambient Temp (°C)">
+        </div>
+        <button class="cta" style="margin-top:.6rem;">Save</button>
+      </form>
+    </section>
+
+    <section id="proposal" class="card" style="margin-top:1rem;">
+      <h2>Proposal — Input Form</h2>
+      <form onsubmit="event.preventDefault(); alert('We will assemble a proposal PDF with AI later.');">
+        <textarea placeholder="Scope of Work" rows="4" style="width:100%;"></textarea>
+        <textarea placeholder="Assumptions & Exclusions" rows="3" style="width:100%; margin-top:.5rem;"></textarea>
+        <input placeholder="Price (USD)" style="margin-top:.5rem;">
+        <button class="cta" style="margin-top:.6rem;">Save</button>
+      </form>
+    </section>
+  </main>
+  <div id="_footer"></div>
+</body>
+</html>

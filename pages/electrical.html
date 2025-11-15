@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Electrical Calculators — BearrSubstation</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/js/site.js"></script>
+  <script defer src="/js/calculators/wire_sizing.js"></script>
+  <script defer src="/js/calculators/voltage_drop.js"></script>
+</head>
+<body>
+  <div id="_header"></div>
+  <main class="container">
+    <h1>Electrical Calculators</h1>
+    <p class="notice">Based on common U.S. practice (NEC). Always verify with current code, temperature rating, adjustment/correction factors, and project specs.</p>
+
+    <section id="wire-sizing" class="card">
+      <h2>Wire Sizing Calculator</h2>
+      <form id="wireForm">
+        <label>Material
+          <select name="material">
+            <option value="copper">Copper</option>
+            <option value="aluminum">Aluminum</option>
+          </select>
+        </label>
+        <label style="margin-left:1rem;">Design current (A)
+          <input type="number" name="amps" min="1" step="1" value="80" required>
+        </label>
+        <button class="cta" style="margin-left:1rem;" type="submit">Suggest Size</button>
+      </form>
+      <p id="wireOut" class="notice"></p>
+      <script>
+        document.getElementById('wireForm').addEventListener('submit', function(e){
+          e.preventDefault();
+          const material = this.material.value;
+          const amps = parseFloat(this.amps.value);
+          const s = window.BearrWireSizeSuggest(material, amps);
+          if (!s) return;
+          document.getElementById('wireOut').textContent =
+            `Suggested minimum: ${s.size} (${material}) with approx. ampacity ${s.rating} A at 75°C (baseline). Apply correction/adjustment factors per NEC 310.`;
+        });
+      </script>
+    </section>
+
+    <section id="voltage-drop" class="card" style="margin-top:1rem;">
+      <h2>Voltage Drop Calculator</h2>
+      <form id="vdForm">
+        <label>System
+          <select name="system">
+            <option value="1ph">Single‑phase</option>
+            <option value="3ph">Three‑phase</option>
+          </select>
+        </label>
+        <label style="margin-left:1rem;">Material
+          <select name="material">
+            <option value="copper">Copper</option>
+            <option value="aluminum">Aluminum</option>
+          </select>
+        </label>
+        <label style="margin-left:1rem;">Conductor Size
+          <select name="size">
+            <option>14 AWG</option><option>12 AWG</option><option>10 AWG</option><option>8 AWG</option>
+            <option>6 AWG</option><option>4 AWG</option><option>3 AWG</option><option>2 AWG</option>
+            <option>1 AWG</option><option>1/0 AWG</option><option>2/0 AWG</option><option>3/0 AWG</option><option>4/0 AWG</option>
+          </select>
+        </label>
+        <label style="margin-left:1rem;">Length one‑way (ft)
+          <input type="number" name="length_ft" min="1" step="1" value="150" required>
+        </label>
+        <label style="margin-left:1rem;">Load current (A)
+          <input type="number" name="current_a" min="0" step="0.1" value="60" required>
+        </label>
+        <label style="margin-left:1rem;">Nominal Voltage (V)
+          <input type="number" name="voltage_v" min="1" step="1" value="480" required>
+        </label>
+        <button class="cta" style="margin-left:1rem;" type="submit">Calculate</button>
+      </form>
+      <p id="vdOut" class="notice"></p>
+      <script>
+        document.getElementById('vdForm').addEventListener('submit', function(e){
+          e.preventDefault();
+          const data = Object.fromEntries(new FormData(this).entries());
+          data.length_ft = parseFloat(data.length_ft);
+          data.current_a = parseFloat(data.current_a);
+          const res = window.BearrVoltageDrop(data);
+          if (!res.ok) { document.getElementById('vdOut').textContent = res.message; return; }
+          const vd = res.vd_volts;
+          const pct = (vd/parseFloat(this.voltage_v.value))*100;
+          document.getElementById('vdOut').textContent = `Voltage drop ≈ ${vd.toFixed(2)} V (${pct.toFixed(2)}%). Consider limiting to 3% branch / 5% feeder per common design practice.`;
+        });
+      </script>
+    </section>
+
+    <section class="card disabled" style="margin-top:1rem;">
+      <h2>Other Electrical Tools</h2>
+      <p>Conduit fill, transformer sizing, ground grid, insulation checks… (coming soon)</p>
+    </section>
+  </main>
+  <div id="_footer"></div>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BearrSubstation.com — Tools</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/js/site.js"></script>
+</head>
+<body>
+  <div id="_header"></div>
+  <main class="container">
+    <h1>All Calculators & Tools</h1>
+    <p class="notice">Fast, mobile‑friendly tools for substation design. Use the search in the header to jump straight to a tool.</p>
+
+    <div class="grid" id="tool-cards">
+      <div class="card">
+        <h3>Wire Sizing Calculator</h3>
+        <p>NEC‑based ampacity suggestions for copper and aluminum conductors.</p>
+        <a class="cta" href="/pages/electrical.html#wire-sizing">Open</a>
+      </div>
+      <div class="card">
+        <h3>Voltage Drop Calculator</h3>
+        <p>Single‑phase / three‑phase using typical ohms per 1000 ft.</p>
+        <a class="cta" href="/pages/electrical.html#voltage-drop">Open</a>
+      </div>
+
+      <div class="card disabled">
+        <h3>Conduit Fill Calculator</h3>
+        <p>Coming soon.</p>
+      </div>
+      <div class="card disabled">
+        <h3>Ground Grid Sizing</h3>
+        <p>Coming soon.</p>
+      </div>
+      <div class="card disabled">
+        <h3>Concrete Volume</h3>
+        <p>Coming soon.</p>
+      </div>
+      <div class="card disabled">
+        <h3>Steel Member Checker</h3>
+        <p>Coming soon.</p>
+      </div>
+    </div>
+
+    <hr class="sep">
+
+    <div class="ad">Ad Space (300×250 / responsive)</div>
+
+    <hr class="sep">
+
+    <div class="email-signup">
+      <h3>Get new tools in your inbox</h3>
+      <form onsubmit="event.preventDefault(); alert('Thanks! We'll keep you posted.');">
+        <input type="email" required placeholder="your@email.com">
+        <button type="submit">Subscribe</button>
+      </form>
+      <p class="notice">We’ll only email when we launch useful tools. Unsubscribe anytime.</p>
+    </div>
+  </main>
+  <div id="_footer"></div>
+</body>
+</html>
